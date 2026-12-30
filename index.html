@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Policy — Truecent: Expense Manager</title>
+  <style>
+    :root {
+      --bg: #F7F8FA;
+      --card: #FFFFFF;
+      --text: #1A1D21;
+      --muted: #525B65;
+      --accent: #14534B;
+      --border: #E2E6EA;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0E1013;
+        --card: #161A1F;
+        --text: #F1F3F5;
+        --muted: #A4AEB8;
+        --accent: #2EE590;
+        --border: #272D35;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      padding: 24px 16px 48px;
+    }
+    main {
+      max-width: 760px;
+      margin: 0 auto;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 28px 24px;
+    }
+    h1 {
+      margin: 0 0 6px;
+      font-size: 1.75rem;
+      color: var(--accent);
+    }
+    h2 {
+      margin: 28px 0 8px;
+      font-size: 1.15rem;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 6px;
+    }
+    p, li { margin: 8px 0; }
+    ul { padding-left: 20px; }
+    .meta {
+      margin: 0 0 20px;
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+    a { color: var(--accent); }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 0.92em;
+    }
+    footer {
+      margin-top: 32px;
+      padding-top: 16px;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>Privacy Policy</h1>
+    <p class="meta">
+      <strong>App:</strong> Truecent: Expense Manager<br>
+      <strong>Developer:</strong> Mathew Toolworks<br>
+      <strong>Effective date:</strong> December 30, 2026
+    </p>
+
+    <p>
+      This Privacy Policy explains how <strong>Mathew Toolworks</strong> ("we," "us," or "our") handles information when you use the <strong>Truecent: Expense Manager</strong> mobile application (the "App"). Truecent is an offline-first personal expense manager designed so your financial records stay on your device.
+    </p>
+
+    <h2>1. Information Stored on Your Device</h2>
+    <p>
+      Transactions, categories, budgets, notes, and preferences you enter or import in Truecent are stored locally on your device inside an encrypted SQLite database (SQLCipher). The current release requires no account creation, offers no cloud sync, and operates no external servers that store your expense ledger.
+    </p>
+
+    <h2>2. Android Permissions &amp; On-Device Input Features</h2>
+    <p>
+      Truecent currently uses only the following Android capabilities, all processed locally on your device:
+    </p>
+    <ul>
+      <li><strong>Notification Access (<code>BIND_NOTIFICATION_LISTENER_SERVICE</code>, opt-in):</strong> If you choose to enable automated transaction capture via Android's Notification Listener (<code>TruecentNotificationListenerService</code>), Truecent shows an in-app disclosure and requires your affirmative consent before opening system settings. While enabled, incoming notifications are checked locally solely to identify financial or payment alerts and draft expense entries. Unrelated notifications and sensitive non-expense messages are ignored. Any temporary preview text retained while a detected entry awaits your review (<code>raw_preview</code>) is cleared when you approve or dismiss that entry.</li>
+      <li><strong>User-initiated Share Sheet imports (<code>ACTION_SEND</code>):</strong> When you manually share text, PDFs, or email content (<code>text/plain</code>, <code>application/pdf</code>, or <code>message/rfc822</code>) into Truecent from another app, that content is parsed locally on your device to help create expense entries.</li>
+      <li><strong>Local notifications (<code>POST_NOTIFICATIONS</code>):</strong> Used only to display on-device alerts or reminders (such as review prompts for locally detected entries).</li>
+      <li><strong>No SMS permissions in this release:</strong> The current version of Truecent does not request Android SMS permissions (<code>READ_SMS</code>, <code>RECEIVE_SMS</code>, <code>RECEIVE_MMS</code>, or <code>RECEIVE_WAP_PUSH</code>). If optional on-device SMS parsing is introduced in a future update, we will update this Privacy Policy and provide required in-app disclosures beforehand.</li>
+    </ul>
+    <p>
+      You can disable Notification Access or local notifications at any time in Truecent's settings or in your Android system settings.
+    </p>
+
+    <h2>3. No Off-Device Collection, Sharing, or Tracking</h2>
+    <ul>
+      <li><strong>No network transmission or tracking SDKs:</strong> The current release declares no <code>INTERNET</code> permission in <code>AndroidManifest.xml</code> and embeds no advertising SDKs, Firebase Analytics, Crashlytics, or other remote analytics or crash-reporting libraries. Notification contents and shared files are processed on-device and are not uploaded to Mathew Toolworks servers, sold, or shared with third parties for advertising or profiling.</li>
+      <li><strong>User-initiated exports and backups:</strong> When you export or back up your records (for example as <code>.xlsx</code>, <code>.csv</code>, or <code>.tcbackup</code>), the file is created on your device and passed solely to the app or location you select through Android's system share sheet.</li>
+      <li><strong>Google Play diagnostics:</strong> If you opt in to share usage and diagnostics data with Google in your Android device settings, Google Play may provide anonymized crash and performance reports to help us fix bugs.</li>
+      <li><strong>Future paid features (Pro subscriptions):</strong> Truecent is currently free to download. If optional Pro subscriptions are added in a future release, payments will be handled by Google Play Billing rather than by us directly, and this Privacy Policy will be updated before or when those features ship.</li>
+    </ul>
+
+    <h2>4. Data Security</h2>
+    <p>
+      Your expense ledger is stored inside the App's sandboxed storage and encrypted with SQLCipher. Because the current release works offline, records are not synced to external servers by the App. Files you manually export or share outside the App (<code>.xlsx</code>, <code>.csv</code>, or <code>.tcbackup</code>) are governed by your device security and the privacy practices of the destination you choose.
+    </p>
+
+    <h2>5. Data Retention and Deletion</h2>
+    <ul>
+      <li><strong>Pending capture previews:</strong> Any temporary preview text (<code>raw_preview</code>) held for a detected notification entry is cleared when you approve or dismiss that item.</li>
+      <li><strong>Saved ledger entries:</strong> You can edit or delete individual entries inside the App at any time.</li>
+      <li><strong>Full local erasure:</strong> You can remove all locally stored App data by clearing Truecent's storage in Android Settings or uninstalling the App.</li>
+      <li><strong>Exported files:</strong> Delete any exported <code>.xlsx</code>, <code>.csv</code>, or <code>.tcbackup</code> copies manually from the folders or destinations where you saved them.</li>
+    </ul>
+
+    <h2>6. Children's Privacy</h2>
+    <p>
+      Truecent is not directed at children under 13, and we do not knowingly collect personal information from children.
+    </p>
+
+    <h2>7. Changes to This Policy</h2>
+    <p>
+      If future releases add optional features that change how data is accessed or handled (such as receipt attachments via the camera or Android Photo Picker, SMS permissions, Pro subscriptions, or backup/sync), we will update this Privacy Policy and revise the effective date above.
+    </p>
+
+    <h2>8. Contact Us</h2>
+    <p>
+      If you have questions about this Privacy Policy or how Truecent handles your data, contact Mathew Toolworks at:<br>
+      <strong>Email:</strong> <a href="mailto:mathewtoolworks@gmail.com">mathewtoolworks@gmail.com</a>
+    </p>
+
+    <footer>
+      &copy; 2026 Mathew Toolworks. All rights reserved.
+    </footer>
+  </main>
+</body>
+</html>
